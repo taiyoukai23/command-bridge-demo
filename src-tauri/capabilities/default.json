@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default Command Bridge desktop capability for core Tauri IPC only.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,70 @@
+export const INTRO_PHASES = {
+  WAITING: "intro-waiting",
+  DOOR_OPEN: "intro-door-open",
+  WALK_IN: "intro-walk-in",
+  TABLE_TOUCH: "intro-table-touch",
+  SCREEN_ACTIVATION: "intro-screen-activation",
+  DASHBOARD_ACTIVE: "dashboard-active",
+};
+
+export const INTRO_PHASE_DURATIONS_MS = {
+  [INTRO_PHASES.DOOR_OPEN]: 1300,
+  [INTRO_PHASES.WALK_IN]: 2600,
+  [INTRO_PHASES.TABLE_TOUCH]: 1300,
+  [INTRO_PHASES.SCREEN_ACTIVATION]: 1400,
+};
+
+export const INTRO_SEQUENCE = {
+  [INTRO_PHASES.DOOR_OPEN]: {
+    next: INTRO_PHASES.WALK_IN,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.DOOR_OPEN],
+  },
+  [INTRO_PHASES.WALK_IN]: {
+    next: INTRO_PHASES.TABLE_TOUCH,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.WALK_IN],
+  },
+  [INTRO_PHASES.TABLE_TOUCH]: {
+    next: INTRO_PHASES.SCREEN_ACTIVATION,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.TABLE_TOUCH],
+  },
+  [INTRO_PHASES.SCREEN_ACTIVATION]: {
+    next: INTRO_PHASES.DASHBOARD_ACTIVE,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.SCREEN_ACTIVATION],
+  },
+};
+
+export const INTRO_TIMELINE_STEPS = [
+  { id: INTRO_PHASES.DOOR_OPEN, label: "Door open" },
+  { id: INTRO_PHASES.WALK_IN, label: "Walk in" },
+  { id: INTRO_PHASES.TABLE_TOUCH, label: "Table touch" },
+  { id: INTRO_PHASES.SCREEN_ACTIVATION, label: "Screens online" },
+];
+
+export const INTRO_SEGMENTS_SECONDS = {
+  doorOpen: {
+    start: 0,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.DOOR_OPEN] / 1000,
+  },
+  walkIn: {
+    start: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.DOOR_OPEN] / 1000,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.WALK_IN] / 1000,
+  },
+  tableTouch: {
+    start:
+      (INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.DOOR_OPEN] +
+        INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.WALK_IN]) /
+      1000,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.TABLE_TOUCH] / 1000,
+  },
+  screenActivation: {
+    start:
+      (INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.DOOR_OPEN] +
+        INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.WALK_IN] +
+        INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.TABLE_TOUCH]) /
+      1000,
+    duration: INTRO_PHASE_DURATIONS_MS[INTRO_PHASES.SCREEN_ACTIVATION] / 1000,
+  },
+};
+
+export const INTRO_TOTAL_DURATION_SECONDS =
+  Object.values(INTRO_PHASE_DURATIONS_MS).reduce((total, duration) => total + duration, 0) / 1000;

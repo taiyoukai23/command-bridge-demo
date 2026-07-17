@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Command Bridge mark</title>
+  <desc id="desc">Placeholder geometric bridge icon for the Phase 1 prototype.</desc>
+  <rect width="64" height="64" rx="10" fill="#07110f"/>
+  <path d="M8 34 20 14h24l12 20-12 16H20Z" fill="#102724" stroke="#7ff4e6" stroke-width="2"/>
+  <path d="M20 34h24M25 26h14M26 42h12" stroke="#f0b35e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="34" r="6" fill="#7ff4e6" opacity=".34"/>
+</svg>
